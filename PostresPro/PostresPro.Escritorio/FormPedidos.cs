@@ -22,6 +22,7 @@ namespace PostresPro.Escritorio
             ConfigurarTabla();
             CargarPedidos();
             ConectarEventos();
+            ActualizarTotal();
         }
 
         private void ConectarEventos()
@@ -40,6 +41,18 @@ namespace PostresPro.Escritorio
 
             dgvPedidos.CellClick -= dgvPedidos_CellClick;
             dgvPedidos.CellClick += dgvPedidos_CellClick;
+
+            nudCantidad.ValueChanged += (s, e) => ActualizarTotal();
+            nudPrecio.ValueChanged += (s, e) => ActualizarTotal();
+        }
+
+        private void ActualizarTotal()
+        {
+            decimal cantidad = nudCantidad.Value;
+            decimal precio = nudPrecio.Value;
+            decimal total = cantidad * precio;
+
+            lblTotal.Text = "$ " + total.ToString("N0");
         }
 
         private void CargarClientes()
@@ -71,9 +84,19 @@ namespace PostresPro.Escritorio
             dgvPedidos.AllowUserToAddRows = false;
             dgvPedidos.SelectionMode =
                 DataGridViewSelectionMode.FullRowSelect;
+
             dgvPedidos.MultiSelect = false;
             dgvPedidos.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvPedidos.AutoSizeRowsMode =
+                DataGridViewAutoSizeRowsMode.None;
+
+            dgvPedidos.RowTemplate.Height = 30;
+            dgvPedidos.ColumnHeadersHeight = 35;
+
+            dgvPedidos.AllowUserToResizeRows = false;
+            dgvPedidos.RowHeadersWidth = 35;
         }
 
         private void CargarPedidos()
@@ -84,10 +107,12 @@ namespace PostresPro.Escritorio
             var datos = pedidos.Select(p => new
             {
                 p.Id,
-                Cliente = clientes
-                    .FirstOrDefault(c => c.Id == p.ClienteId)?.Nombre
+
+                Cliente = clientes.FirstOrDefault(c => c.Id == p.ClienteId)?.Nombre
                     ?? "Cliente no disponible",
+
                 p.NombrePostre,
+                p.Descripcion,
                 p.Cantidad,
                 p.PrecioUnitario,
                 p.Fecha,
@@ -98,18 +123,74 @@ namespace PostresPro.Escritorio
             dgvPedidos.DataSource = null;
             dgvPedidos.DataSource = datos;
 
-            dgvPedidos.Columns["Id"].HeaderText = "Código";
-            dgvPedidos.Columns["Cliente"].HeaderText = "Cliente";
-            dgvPedidos.Columns["NombrePostre"].HeaderText = "Postre";
-            dgvPedidos.Columns["Cantidad"].HeaderText = "Cantidad";
-            dgvPedidos.Columns["PrecioUnitario"].HeaderText =
-                "Precio unitario";
-            dgvPedidos.Columns["Fecha"].HeaderText = "Fecha";
-            dgvPedidos.Columns["Estado"].HeaderText = "Estado";
-            dgvPedidos.Columns["Total"].HeaderText = "Total";
+            // Nombres de las columnas
+            if (dgvPedidos.Columns.Contains("Id"))
+                dgvPedidos.Columns["Id"]!.HeaderText = "Código";
+
+            if (dgvPedidos.Columns.Contains("Cliente"))
+                dgvPedidos.Columns["Cliente"]!.HeaderText = "Cliente";
+
+            if (dgvPedidos.Columns.Contains("NombrePostre"))
+                dgvPedidos.Columns["NombrePostre"]!.HeaderText = "Postre";
+
+            if (dgvPedidos.Columns.Contains("Descripcion"))
+                dgvPedidos.Columns["Descripcion"]!.HeaderText = "Descripción";
+
+            if (dgvPedidos.Columns.Contains("Cantidad"))
+                dgvPedidos.Columns["Cantidad"]!.HeaderText = "Cantidad";
+
+            if (dgvPedidos.Columns.Contains("PrecioUnitario"))
+                dgvPedidos.Columns["PrecioUnitario"]!.HeaderText = "Precio";
+
+            if (dgvPedidos.Columns.Contains("Fecha"))
+                dgvPedidos.Columns["Fecha"]!.HeaderText = "Fecha";
+
+            if (dgvPedidos.Columns.Contains("Estado"))
+                dgvPedidos.Columns["Estado"]!.HeaderText = "Estado";
+
+            if (dgvPedidos.Columns.Contains("Total"))
+                dgvPedidos.Columns["Total"]!.HeaderText = "Total";
+
+            if (dgvPedidos.Columns.Contains("PrecioUnitario"))
+                dgvPedidos.Columns["PrecioUnitario"]!.DefaultCellStyle.Format = "C0";
+
+            if (dgvPedidos.Columns.Contains("Total"))
+                dgvPedidos.Columns["Total"]!.DefaultCellStyle.Format = "C0";
+
+            if (dgvPedidos.Columns.Contains("Fecha"))
+                dgvPedidos.Columns["Fecha"]!.DefaultCellStyle.Format = "dd/MM/yyyy";
+
+            if (dgvPedidos.Columns.Contains("Id"))
+                dgvPedidos.Columns["Id"]!.FillWeight = 45;
+
+            if (dgvPedidos.Columns.Contains("Cliente"))
+                dgvPedidos.Columns["Cliente"]!.FillWeight = 90;
+
+            if (dgvPedidos.Columns.Contains("NombrePostre"))
+                dgvPedidos.Columns["NombrePostre"]!.FillWeight = 115;
+
+            if (dgvPedidos.Columns.Contains("Descripcion"))
+                dgvPedidos.Columns["Descripcion"]!.FillWeight = 140;
+
+            if (dgvPedidos.Columns.Contains("Cantidad"))
+                dgvPedidos.Columns["Cantidad"]!.FillWeight = 65;
+
+            if (dgvPedidos.Columns.Contains("PrecioUnitario"))
+                dgvPedidos.Columns["PrecioUnitario"]!.FillWeight = 100;
+
+            if (dgvPedidos.Columns.Contains("Fecha"))
+                dgvPedidos.Columns["Fecha"]!.FillWeight = 85;
+
+            if (dgvPedidos.Columns.Contains("Estado"))
+                dgvPedidos.Columns["Estado"]!.FillWeight = 100;
+
+            if (dgvPedidos.Columns.Contains("Total"))
+                dgvPedidos.Columns["Total"]!.FillWeight = 100;
+
+            ActualizarReportes();
         }
 
-        private void btnGuardar_Click(object sender, EventArgs e)
+        private void btnGuardar_Click(object? sender, EventArgs e)
         {
             if (cmbCliente.SelectedValue == null)
             {
@@ -121,6 +202,7 @@ namespace PostresPro.Escritorio
             {
                 ClienteId = Convert.ToInt32(cmbCliente.SelectedValue),
                 NombrePostre = txtNombrePostre.Text.Trim(),
+                Descripcion = txtDescripcion.Text.Trim(),
                 Cantidad = (int)nudCantidad.Value,
                 PrecioUnitario = nudPrecio.Value,
                 Fecha = dtpFecha.Value,
@@ -131,8 +213,13 @@ namespace PostresPro.Escritorio
 
             if (error != null)
             {
-                MessageBox.Show(error, "Validación",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    error,
+                    "Validación",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
                 return;
             }
 
@@ -142,14 +229,14 @@ namespace PostresPro.Escritorio
             LimpiarCampos();
         }
 
-        private void dgvPedidos_CellClick(
-            object sender, DataGridViewCellEventArgs e)
+        private void dgvPedidos_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0)
                 return;
 
             pedidoSeleccionado = Convert.ToInt32(
-                dgvPedidos.Rows[e.RowIndex].Cells["Id"].Value);
+                dgvPedidos.Rows[e.RowIndex].Cells["Id"].Value
+            );
 
             Pedido? pedido = servicioPedidos.Buscar(pedidoSeleccionado);
 
@@ -158,14 +245,16 @@ namespace PostresPro.Escritorio
 
             cmbCliente.SelectedValue = pedido.ClienteId;
             txtNombrePostre.Text = pedido.NombrePostre;
+            txtDescripcion.Text = pedido.Descripcion;
             nudCantidad.Value = pedido.Cantidad;
             nudPrecio.Value = pedido.PrecioUnitario;
             dtpFecha.Value = pedido.Fecha;
-
             cmbEstado.SelectedItem = pedido.Estado;
+
+            ActualizarTotal();
         }
 
-        private void btnActualizar_Click(object sender, EventArgs e)
+        private void btnActualizar_Click(object? sender, EventArgs e)
         {
             if (pedidoSeleccionado <= 0)
             {
@@ -189,6 +278,7 @@ namespace PostresPro.Escritorio
 
             pedido.ClienteId = Convert.ToInt32(cmbCliente.SelectedValue);
             pedido.NombrePostre = txtNombrePostre.Text.Trim();
+            pedido.Descripcion = txtDescripcion.Text.Trim();
             pedido.Cantidad = (int)nudCantidad.Value;
             pedido.PrecioUnitario = nudPrecio.Value;
             pedido.Fecha = dtpFecha.Value;
@@ -198,8 +288,13 @@ namespace PostresPro.Escritorio
 
             if (error != null)
             {
-                MessageBox.Show(error, "Validación",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(
+                    error,
+                    "Validación",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
                 return;
             }
 
@@ -209,7 +304,7 @@ namespace PostresPro.Escritorio
             LimpiarCampos();
         }
 
-        private void btnEliminar_Click(object sender, EventArgs e)
+        private void btnEliminar_Click(object? sender, EventArgs e)
         {
             if (pedidoSeleccionado <= 0)
             {
@@ -221,7 +316,8 @@ namespace PostresPro.Escritorio
                 "¿Está seguro de eliminar este pedido?",
                 "Confirmar eliminación",
                 MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
+                MessageBoxIcon.Question
+            );
 
             if (respuesta == DialogResult.Yes)
             {
@@ -234,8 +330,7 @@ namespace PostresPro.Escritorio
             }
         }
 
-        // Limpiar campos
-        private void btnLimpiar_Click(object sender, EventArgs e)
+        private void btnLimpiar_Click(object? sender, EventArgs e)
         {
             LimpiarCampos();
         }
@@ -245,15 +340,38 @@ namespace PostresPro.Escritorio
             pedidoSeleccionado = 0;
 
             cmbCliente.SelectedIndex = -1;
+
             txtNombrePostre.Clear();
+            txtDescripcion.Clear();
 
             nudCantidad.Value = 1;
             nudPrecio.Value = 0;
 
             dtpFecha.Value = DateTime.Now;
+
             cmbEstado.SelectedIndex = 0;
 
             dgvPedidos.ClearSelection();
+
+            ActualizarTotal();
+        }
+
+        private void ActualizarReportes()
+        {
+            lblTotalPedidos.Text = "Total pedidos: " +
+                servicioPedidos.TotalPedidos();
+
+            lblPendientes.Text = "Pendientes: " +
+                servicioPedidos.ContarPorEstado("Pendiente");
+
+            lblPreparacion.Text = "En preparación: " +
+                servicioPedidos.ContarPorEstado("En preparación");
+
+            lblEntregados.Text = "Entregados: " +
+                servicioPedidos.ContarPorEstado("Entregado");
+
+            lblVentas.Text = "Ventas entregadas: $ " +
+                servicioPedidos.TotalVentas().ToString("N0");
         }
     }
 }

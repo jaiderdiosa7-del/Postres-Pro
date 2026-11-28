@@ -1,6 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using System;
+using System.IO;
 using Microsoft.EntityFrameworkCore;
 using PostresPro.Modelos;
 
@@ -13,7 +13,15 @@ namespace PostresPro.Datos
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            optionsBuilder.UseSqlite("Data Source=postrespro.db");
+            string rutaBD = Path.GetFullPath(
+                Path.Combine(
+                    AppContext.BaseDirectory,
+                    "..", "..", "..",
+                    "postrespro.db"
+                )
+            );
+
+            optionsBuilder.UseSqlite($"Data Source={rutaBD}");
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -22,6 +30,6 @@ namespace PostresPro.Datos
                 .HasMany(c => c.Pedidos)
                 .WithOne(p => p.Cliente)
                 .HasForeignKey(p => p.ClienteId);
-        } 
+        }
     }
 }

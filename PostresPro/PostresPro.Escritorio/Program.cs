@@ -1,4 +1,3 @@
-
 using PostresPro.Servicios;
 
 namespace PostresPro.Escritorio
@@ -13,7 +12,7 @@ namespace PostresPro.Escritorio
             BaseDatosServicio servicio = new BaseDatosServicio();
             servicio.CrearBaseDatos();
 
-            Application.Run(new FormClientes());
+            Application.Run(new FormPedidos());
         }
     }
 }

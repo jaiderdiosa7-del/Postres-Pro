@@ -10,6 +10,7 @@ namespace PostresPro.Modelos
         public int ClienteId { get; set; }
         public Cliente? Cliente { get; set; }
         public string NombrePostre { get; set; } = "";
+        public string Descripcion { get; set; } = "";
         public int Cantidad { get; set; }
         public decimal PrecioUnitario { get; set; }
         public DateTime Fecha { get; set; }

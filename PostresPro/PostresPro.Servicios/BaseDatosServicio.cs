@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using Microsoft.EntityFrameworkCore;
 using PostresPro.Datos;
-
 
 public class BaseDatosServicio
 {
@@ -20,10 +17,10 @@ public class BaseDatosServicio
             {
                 comando.CommandText = "PRAGMA table_info('Clientes');";
 
+                bool existeColumna = false;
+
                 using (var lector = comando.ExecuteReader())
                 {
-                    bool existeColumna = false;
-
                     while (lector.Read())
                     {
                         if (lector.GetString(1) == "Activo")
@@ -32,18 +29,43 @@ public class BaseDatosServicio
                             break;
                         }
                     }
+                }
 
-                    lector.Close();
-
-                    if (!existeColumna)
+                if (!existeColumna)
+                {
+                    using (var agregar = conexion.CreateCommand())
                     {
-                        using (var agregar = conexion.CreateCommand())
-                        {
-                            agregar.CommandText =
-                                "ALTER TABLE Clientes ADD COLUMN Activo INTEGER NOT NULL DEFAULT 1;";
+                        agregar.CommandText =
+                            "ALTER TABLE Clientes ADD COLUMN Activo INTEGER NOT NULL DEFAULT 1;";
 
-                            agregar.ExecuteNonQuery();
+                        agregar.ExecuteNonQuery();
+                    }
+                }
+
+                comando.CommandText = "PRAGMA table_info('Pedidos');";
+
+                bool existeDescripcion = false;
+
+                using (var lector = comando.ExecuteReader())
+                {
+                    while (lector.Read())
+                    {
+                        if (lector.GetString(1) == "Descripcion")
+                        {
+                            existeDescripcion = true;
+                            break;
                         }
+                    }
+                }
+
+                if (!existeDescripcion)
+                {
+                    using (var agregar = conexion.CreateCommand())
+                    {
+                        agregar.CommandText =
+                            "ALTER TABLE Pedidos ADD COLUMN Descripcion TEXT NOT NULL DEFAULT '';";
+
+                        agregar.ExecuteNonQuery();
                     }
                 }
             }
