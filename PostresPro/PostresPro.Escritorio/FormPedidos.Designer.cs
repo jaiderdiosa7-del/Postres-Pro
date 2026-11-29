@@ -52,6 +52,7 @@
             lblPreparacion = new Label();
             lblVentas = new Label();
             lblEntregados = new Label();
+            btnVolver = new Button();
             ((System.ComponentModel.ISupportInitialize)nudCantidad).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nudPrecio).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvPedidos).BeginInit();
@@ -144,7 +145,7 @@
             // btnGuardar
             // 
             btnGuardar.BackColor = Color.FromArgb(192, 255, 192);
-            btnGuardar.Location = new Point(740, 523);
+            btnGuardar.Location = new Point(807, 523);
             btnGuardar.Name = "btnGuardar";
             btnGuardar.Size = new Size(86, 42);
             btnGuardar.TabIndex = 10;
@@ -153,7 +154,7 @@
             // 
             // btnActualizar
             // 
-            btnActualizar.Location = new Point(320, 524);
+            btnActualizar.Location = new Point(499, 525);
             btnActualizar.Name = "btnActualizar";
             btnActualizar.Size = new Size(96, 43);
             btnActualizar.TabIndex = 11;
@@ -164,7 +165,7 @@
             // 
             btnEliminar.BackColor = Color.LightCoral;
             btnEliminar.ForeColor = SystemColors.ActiveCaptionText;
-            btnEliminar.Location = new Point(138, 523);
+            btnEliminar.Location = new Point(327, 525);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(83, 43);
             btnEliminar.TabIndex = 12;
@@ -173,7 +174,7 @@
             // 
             // btnLimpiar
             // 
-            btnLimpiar.Location = new Point(546, 525);
+            btnLimpiar.Location = new Point(656, 525);
             btnLimpiar.Name = "btnLimpiar";
             btnLimpiar.Size = new Size(86, 42);
             btnLimpiar.TabIndex = 13;
@@ -271,12 +272,25 @@
             lblEntregados.TabIndex = 23;
             lblEntregados.Text = "Entregados: 0";
             // 
+            // btnVolver
+            // 
+            btnVolver.BackColor = Color.Gainsboro;
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.Location = new Point(36, 529);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(190, 40);
+            btnVolver.TabIndex = 24;
+            btnVolver.Text = "VOLVER AL MENÚ";
+            btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += btnVolver_Click;
+            // 
             // FormPedidos
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
             ClientSize = new Size(978, 594);
+            Controls.Add(btnVolver);
             Controls.Add(lblEntregados);
             Controls.Add(lblVentas);
             Controls.Add(lblPreparacion);
@@ -337,5 +351,6 @@
         private Label lblPreparacion;
         private Label lblVentas;
         private Label lblEntregados;
+        private Button btnVolver;
     }
 }

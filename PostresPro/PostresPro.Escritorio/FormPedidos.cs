@@ -373,5 +373,10 @@ namespace PostresPro.Escritorio
             lblVentas.Text = "Ventas entregadas: $ " +
                 servicioPedidos.TotalVentas().ToString("N0");
         }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }

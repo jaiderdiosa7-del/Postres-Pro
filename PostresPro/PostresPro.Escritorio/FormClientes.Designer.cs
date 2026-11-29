@@ -41,6 +41,7 @@
             dgvClientes = new DataGridView();
             lblEstado = new Label();
             cmbEstado = new ComboBox();
+            btnVolver = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvClientes).BeginInit();
             SuspendLayout();
             // 
@@ -117,7 +118,7 @@
             // btnModificar
             // 
             btnModificar.BackColor = Color.FromArgb(224, 224, 224);
-            btnModificar.Location = new Point(407, 162);
+            btnModificar.Location = new Point(387, 162);
             btnModificar.Name = "btnModificar";
             btnModificar.Size = new Size(112, 34);
             btnModificar.TabIndex = 8;
@@ -128,7 +129,7 @@
             // btnEliminar
             // 
             btnEliminar.BackColor = Color.FromArgb(255, 128, 128);
-            btnEliminar.Location = new Point(616, 162);
+            btnEliminar.Location = new Point(583, 162);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(112, 34);
             btnEliminar.TabIndex = 9;
@@ -141,7 +142,7 @@
             dgvClientes.AllowUserToAddRows = false;
             dgvClientes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvClientes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvClientes.Location = new Point(38, 277);
+            dgvClientes.Location = new Point(38, 213);
             dgvClientes.MultiSelect = false;
             dgvClientes.Name = "dgvClientes";
             dgvClientes.ReadOnly = true;
@@ -169,11 +170,24 @@
             cmbEstado.Size = new Size(182, 33);
             cmbEstado.TabIndex = 12;
             // 
+            // btnVolver
+            // 
+            btnVolver.BackColor = Color.Gainsboro;
+            btnVolver.FlatStyle = FlatStyle.Flat;
+            btnVolver.Location = new Point(50, 475);
+            btnVolver.Name = "btnVolver";
+            btnVolver.Size = new Size(183, 40);
+            btnVolver.TabIndex = 13;
+            btnVolver.Text = "VOLVER AL MENÚ";
+            btnVolver.UseVisualStyleBackColor = false;
+            btnVolver.Click += btnVolver_Click;
+            // 
             // FormClientes
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(878, 544);
+            Controls.Add(btnVolver);
             Controls.Add(cmbEstado);
             Controls.Add(lblEstado);
             Controls.Add(dgvClientes);
@@ -210,5 +224,6 @@
         private DataGridView dgvClientes;
         private Label lblEstado;
         private ComboBox cmbEstado;
+        private Button btnVolver;
     }
 }

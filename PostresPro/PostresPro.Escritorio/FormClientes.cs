@@ -215,5 +215,10 @@ namespace PostresPro.Escritorio
             txtCorreo.Clear();
             cmbEstado.SelectedIndex = -1;
         }
+
+        private void btnVolver_Click(object sender, EventArgs e)
+        {
+            this.Close();
+        }
     }
 }
