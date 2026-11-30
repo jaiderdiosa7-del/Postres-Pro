@@ -121,6 +121,7 @@ Se realizaron pruebas de:
 
 ## 9. Captura de la aplicación
 
-<img width="632" height="360" alt="Captura de pantalla 2026-11-28 190258" src="https://github.com/user-attachments/assets/77fd770e-948a-482a-9593-0745655a9316" />
+<img width="918" height="347" alt="image" src="https://github.com/user-attachments/assets/5d204427-5d96-4625-9ff8-74e15eb7c6d2" />
+
 
 
