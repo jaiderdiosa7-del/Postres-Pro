@@ -1,6 +1,6 @@
 # Postres Pro
 
-Aplicación de escritorio desarrollada en C# para gestionar los clientes y pedidos de un negocio de postres. El proyecto utiliza Windows Forms, SQLite y Entity Framework Core.
+Aplicación de escritorio desarrollada en C# para gestionar los clientes y pedidos de un negocio de postres. Utiliza Windows Forms, SQLite y Entity Framework Core.
 
 ## 1. Integrantes
 
@@ -15,38 +15,33 @@ Aplicación de escritorio desarrollada en C# para gestionar los clientes y pedid
 - Windows Forms
 - Entity Framework Core 10
 - SQLite
-- Visual Studio
 - LINQ
+- Visual Studio
 
 ## 3. Funcionalidades
 
 ### Módulo de Clientes
-
-Permite administrar la información de los clientes del negocio.
-
 - Registrar clientes.
 - Consultar y buscar clientes.
-- Modificar información de los clientes.
+- Modificar información.
 - Eliminar clientes con confirmación.
-- Gestionar el estado del cliente: Activo o Inactivo.
-- Validar los datos antes de guardar o modificar.
+- Activar e inactivar clientes.
+- Validar los datos ingresados.
 
 ### Módulo de Pedidos
-
-Permite gestionar los pedidos relacionados con los clientes registrados.
-
-- Registrar pedidos seleccionando un cliente mediante un ComboBox.
-- Ingresar el nombre y la descripción del postre.
-- Registrar cantidad, precio unitario y fecha.
+- Registrar pedidos seleccionando un cliente activo.
+- Ingresar nombre del postre, descripción, cantidad y precio.
 - Calcular automáticamente el total del pedido.
-- Consultar los pedidos registrados.
-- Modificar y eliminar pedidos.
-- Manejar los estados: Pendiente, En preparación y Entregado.
-- Validar los datos antes de guardar o actualizar.
+- Consultar, modificar y eliminar pedidos.
+- Cambiar el estado del pedido:
+  - Pendiente.
+  - En preparación.
+  - Entregado.
+- Validar la información ingresada.
 
-### Reportes mediante LINQ
+## 4. Reportes con LINQ
 
-La aplicación cuenta con los siguientes reportes en el módulo de Pedidos:
+La aplicación cuenta con reportes implementados mediante LINQ en el módulo de Pedidos:
 
 - Total de pedidos registrados.
 - Cantidad de pedidos pendientes.
@@ -54,84 +49,78 @@ La aplicación cuenta con los siguientes reportes en el módulo de Pedidos:
 - Cantidad de pedidos entregados.
 - Total de ventas correspondientes a pedidos entregados.
 
-## 4. Estructura del proyecto
+## 5. Estructura del proyecto
 
 La solución está organizada en cuatro proyectos:
 
-- **PostresPro.Modelos:** contiene las clases Cliente y Pedido.
-- **PostresPro.Datos:** contiene la configuración de Entity Framework Core y los repositorios para acceder a la base de datos.
-- **PostresPro.Servicios:** contiene la lógica del sistema, las validaciones y las operaciones de clientes y pedidos.
-- **PostresPro.Escritorio:** contiene los formularios de Windows Forms y la interfaz gráfica.
+- **PostresPro.Modelos:** contiene las clases y entidades del sistema.
+- **PostresPro.Datos:** administra la conexión y las operaciones con la base de datos.
+- **PostresPro.Servicios:** contiene la lógica del negocio, validaciones y operaciones.
+- **PostresPro.Escritorio:** contiene los formularios y la interfaz gráfica.
 
-## 5. Formularios implementados
+## 6. Formularios
 
-- **FormClientes:** permite registrar, consultar, buscar, modificar y eliminar clientes.
-- **FormPedidos:** permite registrar, consultar, modificar y eliminar pedidos, además de visualizar los reportes.
+- **Form1:** menú principal para acceder a los módulos de Clientes y Pedidos.
+- **FormClientes:** permite gestionar la información de los clientes.
+- **FormPedidos:** permite gestionar los pedidos y visualizar los reportes.
 
-Actualmente, la aplicación inicia directamente en el formulario de Gestión de Pedidos.
+## 7. Base de datos
 
-## 6. Base de datos
+La aplicación utiliza SQLite y Entity Framework Core.
 
-El proyecto utiliza SQLite con Entity Framework Core y contiene dos tablas relacionadas.
+La base de datos se llama `postrespro.db` y contiene dos tablas relacionadas:
 
 ### Tabla Clientes
 
-| Campo | Descripción |
-|---|---|
-| Id | Identificador del cliente. |
-| Nombre | Nombre del cliente. |
-| Telefono | Número de teléfono. |
-| Correo | Correo electrónico. |
-| Activo | Indica si el cliente está activo o inactivo. |
+- Id
+- Nombre
+- Telefono
+- Correo
+- Activo
 
 ### Tabla Pedidos
 
-| Campo | Descripción |
-|---|---|
-| Id | Identificador del pedido. |
-| ClienteId | Identificador del cliente asociado. |
-| NombrePostre | Nombre del postre solicitado. |
-| Descripcion | Descripción del pedido. |
-| Cantidad | Cantidad solicitada. |
-| PrecioUnitario | Precio de cada unidad. |
-| Fecha | Fecha del pedido. |
-| Estado | Estado actual del pedido. |
-| Total | Valor total del pedido. |
+- Id
+- ClienteId
+- NombrePostre
+- Descripcion
+- Cantidad
+- PrecioUnitario
+- Fecha
+- Estado
+- Total
 
-### Relación entre las tablas
+**Relación:** un cliente puede tener varios pedidos. La tabla Pedidos utiliza `ClienteId` como clave foránea relacionada con la tabla Clientes.
 
-La relación entre Clientes y Pedidos es de uno a muchos (1:N).
+## 8. Ejecución del proyecto
 
-Un cliente puede tener varios pedidos, pero cada pedido pertenece a un solo cliente. Esta relación se establece mediante el campo `ClienteId` de la tabla Pedidos, que referencia el campo `Id` de la tabla Clientes.
-
-## 7. Cómo ejecutar el proyecto
-
-1. Descargar o clonar el repositorio de GitHub.
-2. Abrir el archivo `PostresPro.slnx` con Visual Studio.
-3. Esperar a que se restauren los paquetes NuGet.
+1. Descargar o clonar el repositorio.
+2. Abrir el archivo `PostresPro.slnx` en Visual Studio.
+3. Restaurar los paquetes NuGet si es necesario.
 4. Seleccionar `PostresPro.Escritorio` como proyecto de inicio.
 5. Ejecutar la aplicación con F5.
 
-La base de datos SQLite se encuentra en el proyecto de Escritorio con el nombre `postrespro.db`. Al iniciar la aplicación se verifica y prepara la estructura de la base de datos.
+La aplicación prepara la estructura de la base de datos al iniciar y cuenta con datos de ejemplo para facilitar las pruebas.
 
-## 8. Pruebas realizadas
+## 9. Pruebas realizadas
 
-Durante el desarrollo se realizaron pruebas en los módulos de Clientes y Pedidos para comprobar:
+Se realizaron pruebas de:
 
-- Registro, consulta, modificación y eliminación de registros.
-- Validación de campos obligatorios y datos incorrectos.
-- Selección de clientes activos para registrar pedidos.
+- Registro, consulta, modificación y eliminación de clientes.
+- Registro, consulta, modificación y eliminación de pedidos.
+- Validación de campos.
+- Selección de clientes activos.
 - Cálculo automático del total.
-- Actualización de los estados de los pedidos.
-- Confirmación antes de eliminar registros.
+- Cambio de estados de los pedidos.
+- Funcionamiento de los reportes LINQ.
 - Persistencia de la información en SQLite.
-- Compilación de la solución en configuraciones Debug y Release.
+- Navegación entre el menú principal y los módulos.
+- Compilación en configuraciones Debug y Release.
+
+
 
 ## 9. Captura de la aplicación
 
 <img width="632" height="360" alt="Captura de pantalla 2026-11-28 190258" src="https://github.com/user-attachments/assets/77fd770e-948a-482a-9593-0745655a9316" />
 
 
-## 10. Repositorio
-
-[Postres Pro en GitHub](https://github.com/jaiderdiosa7-del/Postres-Pro)
